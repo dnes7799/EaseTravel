@@ -1,0 +1,22 @@
+{
+  "name": "@easetravel/api",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "dev": "node --watch --require ts-node/register src/main.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "11",
+    "@nestjs/core": "11",
+    "@nestjs/platform-express": "11",
+    "reflect-metadata": "0.2",
+    "rxjs": "7"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "typescript": "5.9",
+    "ts-node": "10"
+  }
+}
