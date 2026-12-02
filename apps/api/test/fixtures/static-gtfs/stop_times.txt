@@ -1,0 +1,13 @@
+trip_id,arrival_time,departure_time,stop_id,stop_sequence,pickup_type,drop_off_type
+outbound,07:39:00,07:40:00,parra-1,1,0,1
+outbound,08:05:00,08:06:00,town-1,2,1,0
+reverse,07:29:00,07:30:00,town-1,1,0,1
+reverse,07:55:00,07:56:00,parra-1,2,1,0
+overnight,25:09:00,25:10:00,parra-1,1,0,1
+overnight,25:35:00,25:36:00,town-1,2,1,0
+special,07:54:00,07:55:00,parra-1,1,0,1
+special,08:21:00,08:22:00,town-1,2,1,0
+dst,03:29:00,03:30:00,parra-1,1,0,1
+dst,03:55:00,03:56:00,town-1,2,1,0
+no-pickup,07:44:00,07:45:00,parra-1,1,1,1
+no-pickup,08:16:00,08:17:00,town-1,2,1,0

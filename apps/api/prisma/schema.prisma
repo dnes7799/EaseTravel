@@ -10,8 +10,106 @@ datasource db {
 }
 
 model Station {
-  stopId String @id @map("stop_id")
-  name   String
+  stopId    String     @id @map("stop_id")
+  name      String
+  gtfsStops GtfsStop[]
 
   @@map("stations")
+}
+
+model GtfsFeed {
+  id       String        @id
+  sha256   String
+  stops    GtfsStop[]
+  routes   GtfsRoute[]
+  services GtfsService[]
+
+  @@map("gtfs_feeds")
+}
+
+model GtfsStop {
+  feedId       String         @map("feed_id")
+  id           String
+  name         String?
+  locationType Int            @map("location_type")
+  parentStopId String?        @map("parent_stop_id")
+  stationId    String?        @map("station_id")
+  feed         GtfsFeed       @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  station      Station?       @relation(fields: [stationId], references: [stopId], onDelete: Restrict)
+  stopTimes    GtfsStopTime[]
+
+  @@id([feedId, id])
+  @@index([stationId, locationType])
+  @@map("gtfs_stops")
+}
+
+model GtfsRoute {
+  feedId    String     @map("feed_id")
+  id        String
+  shortName String     @map("short_name")
+  longName  String     @map("long_name")
+  type      Int
+  feed      GtfsFeed   @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  trips     GtfsTrip[]
+
+  @@id([feedId, id])
+  @@map("gtfs_routes")
+}
+
+model GtfsService {
+  feedId     String                 @map("feed_id")
+  id         String
+  startDate  DateTime?              @map("start_date") @db.Date
+  endDate    DateTime?              @map("end_date") @db.Date
+  weekdays   Boolean[]
+  feed       GtfsFeed               @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  trips      GtfsTrip[]
+  exceptions GtfsServiceException[]
+
+  @@id([feedId, id])
+  @@map("gtfs_services")
+}
+
+model GtfsServiceException {
+  feedId    String      @map("feed_id")
+  serviceId String      @map("service_id")
+  date      DateTime    @db.Date
+  added     Boolean
+  service   GtfsService @relation(fields: [feedId, serviceId], references: [feedId, id], onDelete: Cascade)
+
+  @@id([feedId, serviceId, date])
+  @@map("gtfs_service_exceptions")
+}
+
+model GtfsTrip {
+  feedId    String         @map("feed_id")
+  id        String
+  routeId   String         @map("route_id")
+  serviceId String         @map("service_id")
+  headsign  String?
+  route     GtfsRoute      @relation(fields: [feedId, routeId], references: [feedId, id], onDelete: Cascade)
+  service   GtfsService    @relation(fields: [feedId, serviceId], references: [feedId, id], onDelete: Cascade)
+  stopTimes GtfsStopTime[]
+
+  @@id([feedId, id])
+  @@index([feedId, routeId])
+  @@index([feedId, serviceId])
+  @@map("gtfs_trips")
+}
+
+model GtfsStopTime {
+  feedId           String   @map("feed_id")
+  tripId           String   @map("trip_id")
+  stopSequence     Int      @map("stop_sequence")
+  stopId           String   @map("stop_id")
+  arrivalSeconds   Int?     @map("arrival_seconds")
+  departureSeconds Int?     @map("departure_seconds")
+  pickupType       Int      @map("pickup_type")
+  dropOffType      Int      @map("drop_off_type")
+  trip             GtfsTrip @relation(fields: [feedId, tripId], references: [feedId, id], onDelete: Cascade)
+  stop             GtfsStop @relation(fields: [feedId, stopId], references: [feedId, id], onDelete: Cascade)
+
+  @@id([feedId, tripId, stopSequence])
+  @@index([feedId, stopId, departureSeconds])
+  @@map("gtfs_stop_times")
 }
