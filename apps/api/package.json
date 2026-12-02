@@ -6,7 +6,9 @@
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
     "dev": "node --watch --require ts-node/register src/main.ts",
-    "import:stations": "node --env-file-if-exists=../../.env --require ts-node/register src/import-stations.ts"
+    "import:stations": "node --env-file-if-exists=../../.env --require ts-node/register src/import-stations.ts",
+    "import:gtfs": "node --env-file-if-exists=../../.env --require ts-node/register src/static-gtfs/import-feed.ts",
+    "test:static-gtfs": "node --env-file-if-exists=../../.env --require ts-node/register --test test/static-gtfs.test.cjs"
   },
   "dependencies": {
     "@nestjs/common": "11",
@@ -18,12 +20,16 @@
     "csv-parse": "^7.0.3",
     "ioredis": "^6.1.0",
     "pg": "^8.23.1",
+    "pg-copy-streams": "^7.0.0",
     "reflect-metadata": "0.2",
-    "rxjs": "7"
+    "rxjs": "7",
+    "yauzl": "^3.4.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "@types/pg": "^8.23.1",
+    "@types/pg-copy-streams": "^1.2.5",
+    "@types/yauzl": "^3.4.0",
     "prisma": "7.10.1",
     "ts-node": "10",
     "typescript": "5.9"

@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { resolve } from 'node:path';
 import { HealthController } from './health.controller';
+import { ScheduleController } from './static-gtfs/schedule.controller';
+import { ScheduleService } from './static-gtfs/schedule.service';
 
 function validateEnvironment(env: Record<string, unknown>) {
   const protocols = {
@@ -28,6 +30,7 @@ function validateEnvironment(env: Record<string, unknown>) {
       validate: validateEnvironment,
     }),
   ],
-  controllers: [HealthController],
+  controllers: [HealthController, ScheduleController],
+  providers: [ScheduleService],
 })
 export class AppModule {}

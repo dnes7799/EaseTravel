@@ -1,0 +1,5 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station
+parramatta,Parramatta Station,-33.8179,151.0057,1,
+parra-1,Parramatta Platform 1,-33.8179,151.0057,0,parramatta
+town-hall,Town Hall Station,-33.8734,151.2069,1,
+town-1,Town Hall Platform 1,-33.8734,151.2069,0,town-hall
