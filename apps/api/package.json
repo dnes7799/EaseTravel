@@ -5,18 +5,27 @@
     "build": "tsc",
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
-    "dev": "node --watch --require ts-node/register src/main.ts"
+    "dev": "node --watch --require ts-node/register src/main.ts",
+    "import:stations": "node --env-file-if-exists=../../.env --require ts-node/register src/import-stations.ts"
   },
   "dependencies": {
     "@nestjs/common": "11",
+    "@nestjs/config": "^12.1.1",
     "@nestjs/core": "11",
     "@nestjs/platform-express": "11",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "csv-parse": "^7.0.3",
+    "ioredis": "^6.1.0",
+    "pg": "^8.23.1",
     "reflect-metadata": "0.2",
     "rxjs": "7"
   },
   "devDependencies": {
-    "@types/node": "24",
-    "typescript": "5.9",
-    "ts-node": "10"
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "prisma": "7.10.1",
+    "ts-node": "10",
+    "typescript": "5.9"
   }
 }

@@ -1,0 +1,17 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Station {
+  stopId String @id @map("stop_id")
+  name   String
+
+  @@map("stations")
+}
